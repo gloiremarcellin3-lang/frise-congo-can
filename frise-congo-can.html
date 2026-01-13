@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frise Congo CAN</title>
+    <style>
+        /* 🎨 STYLE DYNAMIQUE MAIS COMPACT */
+        :root {
+            --congo-green: #009543;
+            --congo-yellow: #FBDE4A;
+            --congo-red: #DC241F;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #e2e8f0;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 15px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 📦 CONTAINER COMPACT */
+        .compact-frise {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* 🏁 HEADER */
+        .compact-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(251, 222, 74, 0.3);
+            position: relative;
+        }
+
+        .compact-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--congo-yellow);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .star-icon {
+            color: var(--congo-yellow);
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .compact-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        /* 🔄 SWITCHER */
+        .compact-switcher {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--card-bg);
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .compact-switch-btn {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .compact-switch-btn.active {
+            background: var(--congo-yellow);
+            color: var(--bg-dark);
+            box-shadow: 0 2px 8px rgba(251, 222, 74, 0.3);
+        }
+
+        /* 🎬 VUE NARRATIVE DYNAMIQUE */
+        .compact-narrative {
+            display: block;
+            position: relative;
+            min-height: 200px;
+        }
+
+        .compact-synthetique {
+            display: none;
+        }
+
+        /* 🌟 ÉDITION DYNAMIQUE */
+        .edition-container {
+            position: relative;
+            min-height: 180px;
+            overflow: hidden;
+        }
+
+        .edition-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .edition-slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        .edition-slide.exiting {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        /* 📊 CARTE ÉDITION */
+        .edition-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--congo-yellow);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edition-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                var(--congo-green) 33%, 
+                var(--congo-yellow) 33%, 
+                var(--congo-yellow) 66%, 
+                var(--congo-red) 66%);
+        }
+
+        .edition-year {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--congo-yellow);
+            line-height: 1;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edition-year.gold::after {
+            content: '⭐';
+            font-size: 1.5rem;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .edition-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .edition-host {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .edition-performance {
+            padding: 5px 15px;
+            background: var(--congo-yellow);
+            color: var(--bg-dark);
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .edition-description {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 🎮 NAVIGATION DYNAMIQUE */
+        .dynamic-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--congo-yellow);
+            background: transparent;
+            color: var(--congo-yellow);
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(251, 222, 74, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .counter {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        /* 👁️ VUE SYNTHÉTIQUE AVEC BULLES */
+        .compact-timeline {
+            padding: 20px 0 30px;
+            position: relative;
+            min-height: 200px;
+        }
+
+        /* 🌟 BULLES QUI DÉFILENT */
+        .bubbles-container {
+            position: relative;
+            height: 80px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-50%);
+        }
+
+        .bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .bubble {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+            top: 50%;
+            border: 3px solid var(--bg-dark);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bubble.gold {
+            background: var(--congo-yellow);
+            color: var(--bg-dark);
+            animation-delay: 0s;
+        }
+
+        .bubble.green {
+            background: var(--congo-green);
+            color: white;
+            animation-delay: 0.5s;
+        }
+
+        .bubble.red {
+            background: var(--congo-red);
+            color: white;
+            animation-delay: 1s;
+        }
+
+        .bubble:hover {
+            transform: translate(-50%, -50%) scale(1.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            z-index: 3;
+        }
+
+        .bubble.gold::after {
+            content: '⭐';
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-size: 1rem;
+            animation: twinkle 1.5s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+            50% { transform: translate(-50%, -50%) translateY(-10px); }
+        }
+
+        /* 📊 STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            border-color: rgba(251, 222, 74, 0.2);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--congo-yellow);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* 📱 RESPONSIVE */
+        @media (max-width: 768px) {
+            .compact-title {
+                font-size: 1.3rem;
+            }
+            
+            .edition-year {
+                font-size: 2rem;
+            }
+            
+            .edition-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .dynamic-nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bubble {
+                width: 35px;
+                height: 35px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* ✨ BULLE POPUP */
+        .bubble-popup {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--congo-yellow);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .bubble-popup::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 8px 8px 0 8px;
+            border-style: solid;
+            border-color: var(--congo-yellow) transparent transparent transparent;
+        }
+
+        .bubble:hover .bubble-popup {
+            opacity: 1;
+            visibility: visible;
+            top: -70px;
+        }
+    </style>
+</head>
+<body>
+    <div class="compact-frise">
+        <!-- 🏁 HEADER AVEC ÉTOILE -->
+        <header class="compact-header">
+            <h1 class="compact-title">
+                Congo à la CAN 
+                <span class="star-icon">⭐</span>
+            </h1>
+            <p class="compact-subtitle">1968-2015 • 7 éditions • 1 titre continental</p>
+        </header>
+
+        <!-- 🔄 SWITCHER -->
+        <div class="compact-switcher">
+            <button class="compact-switch-btn active" data-mode="narrative">
+                📖 Édition par édition
+            </button>
+            <button class="compact-switch-btn" data-mode="synthetique">
+                🌟 Vue synthétique
+            </button>
+        </div>
+
+        <!-- 🎬 VUE NARRATIVE DYNAMIQUE -->
+        <section class="compact-narrative" id="narrativeView">
+            <div class="edition-container" id="editionContainer">
+                <!-- Les slides seront ajoutées dynamiquement -->
+            </div>
+
+            <div class="dynamic-nav">
+                <button class="nav-btn" id="prevBtn">
+                    ← Précédent
+                </button>
+                <div class="counter" id="counter">1/7</div>
+                <button class="nav-btn" id="nextBtn">
+                    Suivant →
+                </button>
+            </div>
+        </section>
+
+        <!-- 👁️ VUE SYNTHÉTIQUE AVEC BULLES -->
+        <section class="compact-synthetique" id="synthetiqueView">
+            <div class="compact-timeline">
+                <div class="bubbles-container">
+                    <div class="timeline-line"></div>
+                    <div class="bubbles" id="bubblesContainer">
+                        <!-- Les bulles seront ajoutées dynamiquement -->
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">éditions disputées</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">titre (1972)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">quarts de finale</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">14</div>
+                        <div class="stat-label">ans d'absence max</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 🚀 SCRIPT DYNAMIQUE -->
+    <script>
+        // 📅 DONNÉES ESSENTIELLES
+        const afconHistory = [
+            {
+                year: 1968,
+                host: "Éthiopie",
+                performance: "Premier tour",
+                description: "Première participation historique des Diables Rouges.",
+                color: "green",
+                position: "8%" // Position en % sur la timeline
+            },
+            {
+                year: 1972,
+                host: "Cameroun",
+                performance: "🏆 CHAMPION",
+                description: "Victoire 3-2 contre le Mali. Unique titre continental.",
+                color: "gold",
+                position: "25%"
+            },
+            {
+                year: 1974,
+                host: "Égypte",
+                performance: "Premier tour",
+                description: "Défense difficile du titre en tant que tenant.",
+                color: "green",
+                position: "42%"
+            },
+            {
+                year: 1978,
+                host: "Ghana",
+                performance: "Premier tour",
+                description: "Dernière participation de la génération 70.",
+                color: "green",
+                position: "58%"
+            },
+            {
+                year: 1992,
+                host: "Sénégal",
+                performance: "Quarts de finale",
+                description: "Retour après 14 ans d'absence. Quart atteint.",
+                color: "green",
+                position: "75%"
+            },
+            {
+                year: 2000,
+                host: "Ghana & Nigeria",
+                performance: "Premier tour",
+                description: "Participation dans la première CAN co-organisée.",
+                color: "red",
+                position: "92%"
+            },
+            {
+                year: 2015,
+                host: "Guinée Équatoriale",
+                performance: "Quarts de finale",
+                description: "Dernière participation à ce jour. Quart atteint.",
+                color: "green",
+                position: "100%"
+            }
+        ];
+
+        // 🎮 ÉTAT
+        let currentMode = 'narrative';
+        let currentIndex = 0;
+        let autoSlideInterval;
+
+        // 🚀 INITIALISATION
+        document.addEventListener('DOMContentLoaded', () => {
+            initNarrativeView();
+            initSynthetiqueView();
+            showEdition(currentIndex);
+            setupSwitching();
+            startAutoSlide();
+        });
+
+        // 📖 INITIALISER LA VUE NARRATIVE
+        function initNarrativeView() {
+            const container = document.getElementById('editionContainer');
+            
+            afconHistory.forEach((event, index) => {
+                const slide = document.createElement('div');
+                slide.className = `edition-slide ${index === 0 ? 'active' : ''}`;
+                slide.dataset.index = index;
+                
+                slide.innerHTML = `
+                    <div class="edition-card">
+                        <div class="edition-year ${event.color === 'gold' ? 'gold' : ''}">
+                            ${event.year}
+                        </div>
+                        <div class="edition-meta">
+                            <div class="edition-host">CAN ${event.year} • ${event.host}</div>
+                            <div class="edition-performance">${event.performance}</div>
+                        </div>
+                        <p class="edition-description">${event.description}</p>
+                    </div>
+                `;
+                
+                container.appendChild(slide);
+            });
+        }
+
+        // 🌟 INITIALISER LA VUE SYNTHÉTIQUE AVEC BULLES
+        function initSynthetiqueView() {
+            const container = document.getElementById('bubblesContainer');
+            
+            afconHistory.forEach((event, index) => {
+                const bubble = document.createElement('div');
+                bubble.className = `bubble ${event.color}`;
+                bubble.style.left = event.position;
+                bubble.innerHTML = `
+                    ${event.year}
+                    <div class="bubble-popup">
+                        CAN ${event.year}<br>
+                        ${event.host}
+                    </div>
+                `;
+                
+                bubble.addEventListener('click', () => {
+                    currentIndex = index;
+                    switchToMode('narrative');
+                    showEdition(index);
+                });
+                
+                // Animation différente pour chaque bulle
+                bubble.style.animationDelay = `${index * 0.2}s`;
+                
+                container.appendChild(bubble);
+            });
+        }
+
+        // 🎬 MONTRER UNE ÉDITION (AVEC TRANSITION)
+        function showEdition(index, direction = 'next') {
+            const slides = document.querySelectorAll('.edition-slide');
+            const currentSlide = document.querySelector('.edition-slide.active');
+            
+            if (currentSlide) {
+                currentSlide.classList.remove('active');
+                currentSlide.classList.add('exiting');
+                
+                setTimeout(() => {
+                    currentSlide.classList.remove('exiting');
+                }, 500);
+            }
+            
+            // Mettre à jour le nouvel index
+            currentIndex = index;
+            
+            // Activer la nouvelle slide
+            setTimeout(() => {
+                slides[index].classList.add('active');
+            }, 50);
+            
+            // Mettre à jour le compteur
+            document.getElementById('counter').textContent = `${index + 1}/${afconHistory.length}`;
+            
+            // Mettre à jour la navigation
+            updateNavigation();
+            
+            // Réinitialiser l'auto-slide
+            resetAutoSlide();
+        }
+
+        // 🔄 CHANGER DE MODE
+        function setupSwitching() {
+            document.querySelectorAll('.compact-switch-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.dataset.mode;
+                    
+                    // Mettre à jour les boutons
+                    document.querySelectorAll('.compact-switch-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    btn.classList.add('active');
+                    
+                    // Afficher/masquer les vues
+                    document.getElementById('narrativeView').style.display = 
+                        mode === 'narrative' ? 'block' : 'none';
+                    document.getElementById('synthetiqueView').style.display = 
+                        mode === 'synthetique' ? 'block' : 'none';
+                    
+                    currentMode = mode;
+                    
+                    // Réinitialiser l'auto-slide si on passe en mode narrative
+                    if (mode === 'narrative') {
+                        resetAutoSlide();
+                    }
+                });
+            });
+        }
+
+        function switchToMode(mode) {
+            document.querySelector(`.compact-switch-btn[data-mode="${mode}"]`).click();
+        }
+
+        // 🎮 MISE À JOUR NAVIGATION
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === afconHistory.length - 1;
+            
+            prevBtn.onclick = () => {
+                if (currentIndex > 0) {
+                    showEdition(currentIndex - 1, 'prev');
+                }
+            };
+            
+            nextBtn.onclick = () => {
+                if (currentIndex < afconHistory.length - 1) {
+                    showEdition(currentIndex + 1, 'next');
+                }
+            };
+        }
+
+        // ⏱️ AUTO-SLIDE
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                if (currentMode === 'narrative') {
+                    const nextIndex = (currentIndex + 1) % afconHistory.length;
+                    showEdition(nextIndex);
+                }
+            }, 8000); // Change toutes les 8 secondes
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        // ⌨️ NAVIGATION CLAVIER
+        document.addEventListener('keydown', (e) => {
+            if (currentMode === 'narrative') {
+                if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                    showEdition(currentIndex - 1, 'prev');
+                } else if (e.key === 'ArrowRight' && currentIndex < afconHistory.length - 1) {
+                    showEdition(currentIndex + 1, 'next');
+                } else if (e.key === ' ') {
+                    switchToMode(currentMode === 'narrative' ? 'synthetique' : 'narrative');
+                }
+            }
+        });
+
+        // 🖱️ INTERACTION AVEC LES BULLES
+        document.querySelectorAll('.bubble').forEach(bubble => {
+            bubble.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            
+            bubble.addEventListener('mouseleave', function() {
+                this.style.zIndex = '2';
+            });
+        });
+    </script>
+</body>
+</html>
